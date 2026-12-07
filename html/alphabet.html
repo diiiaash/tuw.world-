@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <title>TUV.WORLD - Алфавит</title>
+    <link rel="stylesheet" href="../style/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="../index.html" class="logo">TUV.WORLD</a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="../index.html"><i class="fa-solid fa-magnifying-glass nav-icon"></i> Поиск</a></li>
+            <li class="nav-item"><a href="ai-search.html"><i class="fa-solid fa-wand-magic-sparkles nav-icon"></i> ИИ Поиск</a></li>
+            <li class="nav-item"><a href="media.html"><i class="fa-solid fa-play nav-icon"></i> Мультимедиа</a></li>
+            <li class="nav-item"><a href="upra.html"><i class="fa-solid fa-trophy nav-icon"></i> Викторины</a></li>
+            <li class="nav-item active"><a href="alphabet.html"><i class="fa-solid fa-a nav-icon"></i> Алфавит</a></li>
+            <li class="nav-item"><a href="about.html"><i class="fa-solid fa-circle-info nav-icon"></i> О нас</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+            <a href="#" class="lang-btn"><i class="fa-solid fa-globe"></i> Тыва дыл</a>
+            <div class="sidebar-footer">TUV.WORLD © Словарь</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div>Словарь / <span>Алфавит</span></div>
+        </div>
+
+        <div class="hero-text" style="margin-bottom: 2rem;">
+            <h1>Тувинский алфавит</h1>
+            <p>Изучите 36 букв тувинского кириллического алфавита. Выберите букву, чтобы увидеть слова.</p>
+        </div>
+
+        <div style="display:inline-block; background:var(--pale-blue); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+            36 букв
+        </div>
+
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+
+        <div class="note-box">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--navy); font-size: 1.2rem;"></i>
+            <span>Обратите внимание на <b>Ң, Ө и Ү</b> — три дополнительные буквы в тувинском алфавите.</span>
+        </div>
+    </main>
+
+    <script>
+        const tuvanAlphabet = [
+            { upper: 'А', lower: 'а' }, { upper: 'Б', lower: 'б' }, { upper: 'В', lower: 'в' },
+            { upper: 'Г', lower: 'г' }, { upper: 'Д', lower: 'д' }, { upper: 'Е', lower: 'е' },
+            { upper: 'Ё', lower: 'ё' }, { upper: 'Ж', lower: 'ж' }, { upper: 'З', lower: 'з' },
+            { upper: 'И', lower: 'и' }, { upper: 'Й', lower: 'й' }, { upper: 'К', lower: 'к' },
+            { upper: 'Л', lower: 'л' }, { upper: 'М', lower: 'м' }, { upper: 'Н', lower: 'н' },
+            { upper: 'Ң', lower: 'ң' }, { upper: 'О', lower: 'о' }, { upper: 'Ө', lower: 'ө' },
+            { upper: 'П', lower: 'п' }, { upper: 'Р', lower: 'р' }, { upper: 'С', lower: 'с' },
+            { upper: 'Т', lower: 'т' }, { upper: 'У', lower: 'у' }, { upper: 'Ү', lower: 'ү' },
+            { upper: 'Ф', lower: 'ф' }, { upper: 'Х', lower: 'х' }, { upper: 'Ц', lower: 'ц' },
+            { upper: 'Ч', lower: 'ч' }, { upper: 'Ш', lower: 'ш' }, { upper: 'Щ', lower: 'щ' },
+            { upper: 'Ъ', lower: 'ъ' }, { upper: 'Ы', lower: 'ы' }, { upper: 'Ь', lower: 'ь' },
+            { upper: 'Э', lower: 'э' }, { upper: 'Ю', lower: 'ю' }, { upper: 'Я', lower: 'я' }
+        ];
+
+        const grid = document.getElementById('alphabetGrid');
+
+        tuvanAlphabet.forEach(letter => {
+            const div = document.createElement('div');
+            div.className = 'letter-card';
+            div.innerHTML = `
+                <div class="upper">${letter.upper}</div>
+                <div class="lower">${letter.lower}</div>
+            `;
+            
+            div.onclick = () => {
+                document.querySelectorAll('.letter-card').forEach(c => c.classList.remove('active'));
+                div.classList.add('active');
+                console.log("Выбрана буква:", letter.upper);
+            };
+
+            grid.appendChild(div);
+        });
+    </script>
+</body>
+</html>

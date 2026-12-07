@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <title>TUV.WORLD - ИИ Поиск</title>
+    <link rel="stylesheet" href="../style/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+    <a href="../index.html" class="logo">TUV.WORLD</a>
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="../index.html"><i class="fa-solid fa-magnifying-glass nav-icon"></i> Поиск</a></li>
+        <li class="nav-item active"><a href="ai-search.html"><i class="fa-solid fa-wand-magic-sparkles nav-icon"></i> ИИ Поиск</a></li>
+        <li class="nav-item"><a href="media.html"><i class="fa-solid fa-play nav-icon"></i> Мультимедиа</a></li>
+        <li class="nav-item"><a href="upra.html"><i class="fa-solid fa-trophy nav-icon"></i> Викторины</a></li>
+        <li class="nav-item"><a href="alphabet.html"><i class="fa-solid fa-a nav-icon"></i> Алфавит</a></li>
+        <li class="nav-item"><a href="about.html"><i class="fa-solid fa-circle-info nav-icon"></i> О нас</a></li>
+    </ul>
+    <div class="sidebar-bottom">
+        <a href="#" class="lang-btn"><i class="fa-solid fa-globe"></i> Тыва дыл</a>
+        <div class="sidebar-footer">TUV.WORLD © Словарь</div>
+    </div>
+</aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div>Словарь / <span>ИИ Поиск</span></div>
+        </div>
+
+        <div class="search-container" style="margin-top: 2rem;">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="semanticInput" class="search-input" placeholder="Опишите, что вы ищете..." autocomplete="off">
+            </div>
+            <button class="search-btn" id="semanticSearchBtn">Найти</button>
+        </div>
+
+        <div style="margin-bottom: 1rem; font-size: 0.9rem;">
+            Примеры: <span style="background:var(--pale-blue); padding: 2px 8px; border-radius:4px; margin:0 4px;">суг</span>
+            <span style="background:var(--pale-blue); padding: 2px 8px; border-radius:4px; margin:0 4px;">күн</span>
+            <span style="background:var(--pale-blue); padding: 2px 8px; border-radius:4px; margin:0 4px;">ава</span>
+        </div>
+
+        <div id="semanticResults"></div>
+
+        <div style="background: var(--pale-blue); padding: 1.5rem; border-radius: 12px; margin-top: 2rem; display: flex; gap: 1rem; align-items: flex-start;">
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 1.5rem; color: var(--navy); margin-top: 5px;"></i>
+            <div>
+                <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Как работает ИИ Поиск</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Искусственный интеллект помогает находить нужные статьи, даже если вы допустили ошибку в слове или ищете по его смыслу.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const semanticInput = document.getElementById('semanticInput');
+        const semanticBtn = document.getElementById('semanticSearchBtn');
+        const semanticResults = document.getElementById('semanticResults');
+
+        async function semanticSearch() {
+            const query = semanticInput.value.trim();
+            if (!query) return;
+
+            semanticResults.innerHTML = '<div style="text-align:center; padding: 2rem;">Ищем по смыслу...</div>';
+
+            try {
+                const response = await fetch('http://localhost:8001/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query, max_results: 3 })
+                });
+
+                if (!response.ok) throw new Error(`Ошибка сервера`);
+                const data = await response.json();
+
+                if (data.results && data.results.length > 0) {
+                    let html = '';
+                    for (const res of data.results) {
+                        let word = '';
+                        try {
+                            const meta = JSON.parse(res.metadata);
+                            word = meta.word || '';
+                        } catch (e) {
+                            const match = res.text.match(/^([^—]+)/);
+                            word = match ? match[1].trim() : '';
+                        }
+
+                        html += `
+                            <div class="translation-card" style="display:block; margin-bottom: 1rem;">
+                                <div class="card-label">ИИ Совпадение</div>
+                                <div class="word-content">
+                                    <div class="word-tuvan">${word || 'Слово'}</div>
+                                </div>
+                                <div class="example-text">
+                                    ${res.text.substring(0, 150)}...
+                                </div>
+                            </div>
+                        `;
+                    }
+                    semanticResults.innerHTML = html;
+                } else {
+                    semanticResults.innerHTML = '<p>Ничего не найдено.</p>';
+                }
+            } catch (error) {
+                semanticResults.innerHTML = '<p style="color:red;">Ошибка подключения к серверу (проверьте, запущен ли python server.py).</p>';
+            }
+        }
+
+        semanticBtn.addEventListener('click', semanticSearch);
+        semanticInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') semanticSearch();
+        });
+    </script>
+</body>
+</html>

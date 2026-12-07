@@ -1,0 +1,699 @@
+/* =========================================
+   TUV.WORLD - Dictionary UI Kit
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+    --cream: #F8F3EA;
+    --navy: #0B1957;
+    --sky: #9ECCFA;
+    --pale-blue: #D1E8FF;
+    --white: #FFFFFF;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--navy);
+    font-family: var(--font-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Сайдбар (Левое меню) --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--cream);
+    border-right: 1px solid rgba(11, 25, 87, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--navy);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.nav-item a:hover {
+    background-color: rgba(158, 204, 250, 0.3);
+}
+
+.nav-item.active a {
+    background-color: var(--pale-blue);
+    color: var(--navy);
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    text-align: center;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--pale-blue);
+    color: var(--navy);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.sidebar-footer {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: rgba(11, 25, 87, 0.5);
+    padding-left: 0.5rem;
+}
+
+/* --- Основной контент --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 2rem 4rem;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(11, 25, 87, 0.6);
+}
+
+.top-header span {
+    color: var(--navy);
+}
+
+/* --- Баннер --- */
+.hero-banner {
+    background-color: var(--pale-blue);
+    border-radius: 24px;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 50%;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--navy);
+    opacity: 0.8;
+}
+
+.hero-image {
+    width: 400px;
+    height: 200px;
+    background-image: url('../media/главная1.webp');
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    z-index: 2;
+}
+
+/* --- Поиск --- */
+.search-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1.5rem;
+    color: var(--navy);
+    opacity: 0.5;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1.2rem 1.2rem 1.2rem 3rem;
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    background-color: transparent;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--navy);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(11, 25, 87, 0.4);
+}
+
+.search-btn {
+    background-color: var(--sky);
+    color: var(--navy);
+    border: none;
+    padding: 0 2.5rem;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #8bbcf0;
+}
+
+/* --- Карточка перевода (слова) --- */
+.translation-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 1rem;
+    border: 1px solid rgba(11, 25, 87, 0.1);
+    display: none;
+}
+
+.card-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(11, 25, 87, 0.5);
+    margin-bottom: 1.5rem;
+}
+
+.word-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.word-tuvan {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.play-btn {
+    background-color: var(--pale-blue);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--navy);
+    transition: transform 0.2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+}
+
+.word-english {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.example-text {
+    font-size: 1rem;
+    color: var(--navy);
+    opacity: 0.8;
+    border-top: 1px solid rgba(11, 25, 87, 0.1);
+    padding-top: 1.5rem;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ ВИКТОРИНЫ (upra.html)
+   ========================================= */
+.quiz-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.quiz-main-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(11, 25, 87, 0.1);
+}
+
+.quiz-top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--pale-blue);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--navy);
+    width: 10%;
+    transition: width 0.3s ease;
+}
+
+.question-word-card {
+    background: var(--pale-blue);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.question-word-card p {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(11, 25, 87, 0.6);
+    margin-bottom: 1rem;
+}
+
+.tuvan-word-display {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.play-btn-small {
+    background: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+}
+
+.answers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.answer-option {
+    background: var(--white);
+    border: 2px solid rgba(11, 25, 87, 0.1);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.answer-option:hover {
+    border-color: var(--sky);
+    background: var(--pale-blue);
+}
+
+.answer-option.selected {
+    border-color: var(--navy);
+    background: var(--pale-blue);
+}
+
+.answer-option.correct {
+    border-color: #4caf50;
+    background: #e8f5e9;
+}
+
+.answer-option.wrong {
+    border-color: #f44336;
+    background: #ffebee;
+}
+
+.option-letter {
+    background: var(--pale-blue);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.check-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    float: right;
+    transition: opacity 0.2s;
+}
+
+.check-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quiz-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.score-card {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 2rem;
+    color: var(--white);
+}
+
+.score-header {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.score-text {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.tip-card {
+    background: var(--pale-blue);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: var(--navy);
+}
+
+.tip-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ МЕДИА (media.html)
+   ========================================= */
+.media-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.video-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(11,25,87,0.1);
+}
+
+.video-card iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+}
+
+.audio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.audio-card {
+    background: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(11,25,87,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.audio-card audio {
+    width: 100%;
+    height: 40px;
+    outline: none;
+}
+
+/* =========================================
+   СТИЛИ ДЛЯ АЛФАВИТА (alphabet.html)
+   ========================================= */
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.letter-card {
+    background: var(--white);
+    border: 1px solid rgba(11, 25, 87, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem 0;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--navy);
+}
+
+.letter-card:hover {
+    background: var(--pale-blue);
+    border-color: var(--navy);
+    transform: translateY(-2px);
+}
+
+.letter-card .upper {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.letter-card .lower {
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+.letter-card.active {
+    background: var(--sky);
+    border-color: var(--navy);
+}
+
+.note-box {
+    background: var(--pale-blue);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Адаптив для небольших экранов */
+@media (max-width: 900px) {
+    .quiz-layout, .media-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .answers-grid { 
+        grid-template-columns: 1fr; 
+    }
+}
+/* =========================================
+   СТИЛИ ДЛЯ ABOUT US (about.html)
+   ========================================= */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.about-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(11, 25, 87, 0.1);
+}
+
+.about-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 1rem;
+}
+
+.about-card p {
+    color: rgba(11, 25, 87, 0.8);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.team-member {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 12px;
+}
+
+.team-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--pale-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.2rem;
+}
+
+.team-info h4 {
+    color: var(--navy);
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.team-info p {
+    color: rgba(11, 25, 87, 0.6);
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+
+.contact-btn:hover {
+    background: #8bbcf0;
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}

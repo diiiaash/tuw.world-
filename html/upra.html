@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <title>TUV.WORLD - Викторины</title>
+    <link rel="stylesheet" href="../style/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="../index.html" class="logo">TUV.WORLD</a>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="../index.html"><i class="fa-solid fa-magnifying-glass nav-icon"></i> Поиск</a></li>
+            <li class="nav-item"><a href="ai-search.html"><i class="fa-solid fa-wand-magic-sparkles nav-icon"></i> ИИ Поиск</a></li>
+            <li class="nav-item"><a href="media.html"><i class="fa-solid fa-play nav-icon"></i> Мультимедиа</a></li>
+            <li class="nav-item active"><a href="upra.html"><i class="fa-solid fa-trophy nav-icon"></i> Викторины</a></li>
+            <li class="nav-item"><a href="alphabet.html"><i class="fa-solid fa-a nav-icon"></i> Алфавит</a></li>
+            <li class="nav-item"><a href="about.html"><i class="fa-solid fa-circle-info nav-icon"></i> О нас</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+            <a href="#" class="lang-btn"><i class="fa-solid fa-globe"></i> Тыва дыл</a>
+            <div class="sidebar-footer">TUV.WORLD © Словарь</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div>Словарь / <span>Викторины</span></div>
+        </div>
+
+        <div class="hero-text" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1>Викторины</h1>
+                <p>Проверьте свои знания тувинского языка.</p>
+            </div>
+            <!-- Кнопки переключения викторин -->
+            <div style="display: flex; gap: 1rem;">
+                <button class="search-btn" id="btnTranslation" onclick="switchQuiz('translation')" style="background: var(--navy); color: white;">Перевод</button>
+                <button class="search-btn" id="btnPicture" onclick="switchQuiz('picture')" style="background: transparent; color: var(--navy); border: 2px solid var(--navy);">Картинки</button>
+            </div>
+        </div>
+
+        <div class="quiz-layout">
+            <div class="quiz-main-card">
+                <div class="quiz-top-info">
+                    <span id="questionCounter">Вопрос 1 из 10</span>
+                    <span id="percentageText">10% пройдено</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+
+                <!-- Блок для слова или картинок -->
+                <div class="question-word-card" id="questionDisplay">
+                    <p id="questionInstruction">Переведите это слово</p>
+                    <div class="tuvan-word-display" id="wordDisplayContainer">
+                        <span id="displayWord">КҮН</span>
+                        <button class="play-btn-small" id="playBtn" style="display: none;"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                    <div id="imagesDisplayContainer" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <img id="img1" src="" style="width: 100%; border-radius: 12px;">
+                        <img id="img2" src="" style="width: 100%; border-radius: 12px;">
+                        <img id="img3" src="" style="width: 100%; border-radius: 12px;">
+                    </div>
+                </div>
+
+                <div class="answers-grid" id="answersGrid"></div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <span style="font-size: 0.9rem; color: rgba(11,25,87,0.6);">Выберите один ответ.</span>
+                    <button class="check-btn" id="checkBtn" disabled>Проверить</button>
+                </div>
+            </div>
+
+            <div class="quiz-sidebar">
+                <div class="score-card">
+                    <div class="score-header"><i class="fa-solid fa-trophy"></i> ВАШ СЧЕТ</div>
+                    <div class="score-value" id="scoreValue">0 / 10</div>
+                    <div class="score-text">правильных ответов</div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-header">СОВЕТ</div>
+                    <p style="font-size: 0.95rem;" id="hintText">Произнесите слово вслух, прежде чем выбрать ответ.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Настройки
+        let currentQuizType = 'translation'; // 'translation' или 'picture'
+        let quizData = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        // Ссылки на DOM
+        const questionCounter = document.getElementById('questionCounter');
+        const percentageText = document.getElementById('percentageText');
+        const progressBar = document.getElementById('progressBar');
+        const displayWord = document.getElementById('displayWord');
+        const answersGrid = document.getElementById('answersGrid');
+        const checkBtn = document.getElementById('checkBtn');
+        const scoreValue = document.getElementById('scoreValue');
+        const hintText = document.getElementById('hintText');
+        
+        const wordContainer = document.getElementById('wordDisplayContainer');
+        const imagesContainer = document.getElementById('imagesDisplayContainer');
+        const questionInstruction = document.getElementById('questionInstruction');
+
+        // Загрузка JSON при старте
+        document.addEventListener('DOMContentLoaded', () => {
+            loadQuiz('translation');
+        });
+
+        function switchQuiz(type) {
+            currentQuizType = type;
+            
+            // Стили кнопок
+            if (type === 'translation') {
+                document.getElementById('btnTranslation').style.background = 'var(--navy)';
+                document.getElementById('btnTranslation').style.color = 'white';
+                document.getElementById('btnPicture').style.background = 'transparent';
+                document.getElementById('btnPicture').style.color = 'var(--navy)';
+            } else {
+                document.getElementById('btnPicture').style.background = 'var(--navy)';
+                document.getElementById('btnPicture').style.color = 'white';
+                document.getElementById('btnTranslation').style.background = 'transparent';
+                document.getElementById('btnTranslation').style.color = 'var(--navy)';
+            }
+
+            // Сброс игры
+            currentQuestion = 0;
+            score = 0;
+            scoreValue.innerText = `0 / 0`;
+            checkBtn.style.display = 'block';
+            loadQuiz(type);
+        }
+
+        function loadQuiz(type) {
+            const fileName = type === 'translation' ? 'quiz_translation.json' : 'quiz_picture.json';
+            
+            answersGrid.innerHTML = '<div style="padding: 2rem; text-align:center;">Загрузка данных...</div>';
+
+            fetch(`../data/${fileName}`)
+                .then(res => res.json())
+                .then(data => {
+                    quizData = data;
+                    scoreValue.innerText = `0 / ${quizData.length}`;
+                    currentQuestion = 0;
+                    score = 0;
+                    renderQuestion();
+                })
+                .catch(err => {
+                    console.error("Ошибка загрузки:", err);
+                    answersGrid.innerHTML = '<div style="color: red; padding: 1rem;">Ошибка загрузки JSON. Проверьте, что сервер запущен и файлы лежат в папке data.</div>';
+                });
+        }
+
+        function renderQuestion() {
+            if (currentQuestion >= quizData.length) {
+                finishQuiz();
+                return;
+            }
+
+            const q = quizData[currentQuestion];
+            selectedAnswer = null;
+            checkBtn.disabled = true;
+            checkBtn.innerText = 'Проверить';
+
+            // Обновляем прогресс
+            questionCounter.innerText = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
+            const percent = Math.round(((currentQuestion) / quizData.length) * 100);
+            percentageText.innerText = `${percent}% пройдено`;
+            progressBar.style.width = `${percent}%`;
+
+            answersGrid.innerHTML = '';
+            
+            if (currentQuizType === 'translation') {
+                // Настройка под текстовый квиз
+                wordContainer.style.display = 'flex';
+                imagesContainer.style.display = 'none';
+                questionInstruction.innerText = "Переведите это слово";
+                
+                displayWord.innerText = q.question || q.word; // В зависимости от структуры JSON
+                hintText.innerText = q.hint || "Вспомните перевод этого слова.";
+
+                // Формируем 2 варианта (правильный и неправильный)
+                let options = [q.answer_correct, q.answer_wrong];
+                options.sort(() => Math.random() - 0.5); // Перемешиваем
+
+                options.forEach((opt, index) => {
+                    createOptionButton(opt, ['A', 'B'][index], q.answer_correct);
+                });
+
+            } else {
+                // Настройка под квиз с картинками
+                wordContainer.style.display = 'none';
+                imagesContainer.style.display = 'grid';
+                questionInstruction.innerText = q.question;
+                
+                // Подставляем картинки
+                document.getElementById('img1').src = q.image1;
+                document.getElementById('img2').src = q.image2;
+                document.getElementById('img3').src = q.image3;
+                
+                hintText.innerText = q.hint || "Посмотрите на картинки и угадайте слово.";
+
+                // В базе у нас только один правильный ответ, генерируем 3 фейковых для красоты
+                let options = [q.answer, "Кара", "Ак", "Суг", "Бажың"].filter(w => w !== q.answer).slice(0, 3);
+                options.push(q.answer);
+                options.sort(() => Math.random() - 0.5);
+
+                options.forEach((opt, index) => {
+                    createOptionButton(opt, ['A', 'B', 'C', 'D'][index], q.answer);
+                });
+            }
+        }
+
+        function createOptionButton(text, letter, correctAnswer) {
+            const div = document.createElement('div');
+            div.className = 'answer-option';
+            div.innerHTML = `<span class="option-letter">${letter}</span> ${text}`;
+            
+            div.onclick = () => {
+                if (checkBtn.innerText === 'Далее →') return;
+                document.querySelectorAll('.answer-option').forEach(el => el.classList.remove('selected'));
+                div.classList.add('selected');
+                selectedAnswer = text;
+                checkBtn.disabled = false;
+            };
+            answersGrid.appendChild(div);
+        }
+
+        checkBtn.onclick = () => {
+            const q = quizData[currentQuestion];
+            let correctAnswer = currentQuizType === 'translation' ? q.answer_correct : q.answer;
+
+            if (checkBtn.innerText === 'Далее →') {
+                currentQuestion++;
+                renderQuestion();
+                return;
+            }
+
+            // Проверка
+            const allOptions = document.querySelectorAll('.answer-option');
+            allOptions.forEach(el => {
+                el.style.pointerEvents = 'none';
+                const text = el.innerText.substring(2).trim();
+                
+                if (text === correctAnswer) {
+                    el.classList.add('correct');
+                } else if (el.classList.contains('selected')) {
+                    el.classList.add('wrong');
+                }
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                score++;
+                scoreValue.innerText = `${score} / ${quizData.length}`;
+            }
+
+            checkBtn.innerText = 'Далее →';
+        };
+
+        function finishQuiz() {
+            progressBar.style.width = '100%';
+            percentageText.innerText = '100% пройдено';
+            questionCounter.innerText = 'Викторина завершена!';
+            
+            answersGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                    <h2 style="color: var(--navy); margin-bottom: 1rem;">Отличная работа! 🎉</h2>
+                    <p style="font-size: 1.2rem;">Ваш итоговый результат: <b>${score} из ${quizData.length}</b></p>
+                </div>
+            `;
+            displayWord.innerText = '👏';
+            imagesContainer.style.display = 'none';
+            checkBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

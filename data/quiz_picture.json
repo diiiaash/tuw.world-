@@ -1,0 +1,150 @@
+[
+    {
+        "type": "table",
+        "database": null,
+        "name": "quiz_picture",
+        "withoutRowId": false,
+        "strict": false,
+        "ddl": "CREATE TABLE \"quiz_picture\" (id INTEGER PRIMARY KEY, question TEXT NOT NULL, image1 TEXT, image2 TEXT, image3 TEXT, answer TEXT NOT NULL, hint TEXT);",
+        "columns": [
+            {
+                "name": "id",
+                "type": "INTEGER",
+                "constraints": [
+                    {
+                        "type": "PRIMARY KEY",
+                        "definition": "PRIMARY KEY"
+                    }
+                ]
+            },
+            {
+                "name": "question",
+                "type": "TEXT",
+                "constraints": [
+                    {
+                        "type": "NOT NULL",
+                        "definition": "NOT NULL"
+                    }
+                ]
+            },
+            {
+                "name": "image1",
+                "type": "TEXT"
+            },
+            {
+                "name": "image2",
+                "type": "TEXT"
+            },
+            {
+                "name": "image3",
+                "type": "TEXT"
+            },
+            {
+                "name": "answer",
+                "type": "TEXT",
+                "constraints": [
+                    {
+                        "type": "NOT NULL",
+                        "definition": "NOT NULL"
+                    }
+                ]
+            },
+            {
+                "name": "hint",
+                "type": "TEXT"
+            }
+        ],
+        "rows": [
+            [
+                1,
+                "Что объединяет эти картинки?",
+                "..\/media\/кажаа1.jfif",
+                "..\/media\/кажаа2.jfif",
+                "..\/media\/кажаа3.jfif",
+                "кажаа",
+                "Это то, куда загоняют скот"
+            ],
+            [
+                2,
+                "Какое слово здесь загадано?",
+                "..\/media\/деспи1.jfif",
+                "..\/media\/деспи2.jfif",
+                "..\/media\/деспи3.jfif",
+                "деспи",
+                "Туда кладут изиг-хан"
+            ],
+            [
+                3,
+                "Что изображено на фотографиях?",
+                "..\/media\/улугсек1.jfif",
+                "..\/media\/улугсек2.jfif",
+                "..\/media\/улугсек3.jfif",
+                "улуг сек",
+                "Знак препинания после предложения"
+            ],
+            [
+                4,
+                "Угадай общее слово",
+                "..\/media\/шооча1.jfif",
+                "..\/media\/шооча2.jfif",
+                "..\/media\/шооча3.jfif",
+                "шооча",
+                "То, чем мы закрываем двери с помощью ключа"
+            ],
+            [
+                5,
+                "Что это может быть?",
+                "..\/media\/элезин1.jfif",
+                "..\/media\/элезин2.jfif",
+                "..\/media\/элезин3.jfif",
+                "элезин",
+                "Из него можно строить замки на пляже"
+            ],
+            [
+                6,
+                "Какое слово здесь спрятано?",
+                "..\/media\/хир1.jfif",
+                "..\/media\/хир2.jfif",
+                "..\/media\/хир3.jfif",
+                "хир",
+                "Грязь, слякоть и неухоженность по-тувински"
+            ],
+            [
+                7,
+                "Что объединяет эти изображения?",
+                "..\/media\/оваа1.jfif",
+                "..\/media\/оваа2.jfif",
+                "..\/media\/оваа3.jfif",
+                "оваа",
+                "Место, где проводят обряды"
+            ],
+            [
+                8,
+                "Угадай слово",
+                "..\/media\/кыш.jfif",
+                "..\/media\/кыш2.jfif",
+                "..\/media\/кыш3.jfif",
+                "кыш",
+                "Время года"
+            ],
+            [
+                9,
+                "Что это?",
+                "..\/media\/демиружук1.jfif",
+                "..\/media\/демиружук2.jfif",
+                "..\/media\/демиружук3.jfif",
+                "демир ужук",
+                "То, чем ведут записи в тетради"
+            ],
+            [
+                10,
+                "Какое общее слово?",
+                "..\/media\/бажын1.jfif",
+                "..\/media\/бажын2.jfif",
+                "..\/media\/бажын3.jfif",
+                "бажын",
+                "Место, где мы живем"
+            ]
+        ]
+    }
+]
