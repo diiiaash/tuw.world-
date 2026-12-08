@@ -186,15 +186,18 @@
                 imagesContainer.style.display = 'none';
                 questionInstruction.innerText = "Переведите это слово";
                 
-                displayWord.innerText = q.question || q.word; // В зависимости от структуры JSON
+                displayWord.innerText = q.question || q.word;
                 hintText.innerText = q.hint || "Вспомните перевод этого слова.";
 
-                // Формируем 2 варианта (правильный и неправильный)
-                let options = [q.answer_correct, q.answer_wrong];
+                // Формируем 2 варианта (правильный и неправильный), делаем их с маленькой буквы
+                let options = [
+                    q.answer_correct.toLowerCase(), 
+                    q.answer_wrong.toLowerCase()
+                ];
                 options.sort(() => Math.random() - 0.5); // Перемешиваем
 
                 options.forEach((opt, index) => {
-                    createOptionButton(opt, ['A', 'B'][index], q.answer_correct);
+                    createOptionButton(opt, ['A', 'B'][index], q.answer_correct.toLowerCase());
                 });
 
             } else {
@@ -210,13 +213,30 @@
                 
                 hintText.innerText = q.hint || "Посмотрите на картинки и угадайте слово.";
 
-                // В базе у нас только один правильный ответ, генерируем 3 фейковых для красоты
-                let options = [q.answer, "Кара", "Ак", "Суг", "Бажың"].filter(w => w !== q.answer).slice(0, 3);
-                options.push(q.answer);
+                // Берем правильный ответ с маленькой буквы
+                let correctAnswer = q.answer.toLowerCase();
+                
+                // Создаем массив для неправильных ответов
+                let wrongOptions = [];
+                
+                // Наш список "фейковых" слов для отвлечения внимания
+                const fakeWords = ["суг", "кара", "ак", "бажың", "ном", "ава", "ача", "күн", "далган", "эът", "хая", "арга", "дугай", "хат", "от"];
+                
+                // Перемешиваем фейковые слова и берем 3 штуки, которых нет в правильном ответе
+                fakeWords.sort(() => Math.random() - 0.5);
+                for (let i = 0; i < fakeWords.length; i++) {
+                    if (fakeWords[i] !== correctAnswer && !wrongOptions.includes(fakeWords[i])) {
+                        wrongOptions.push(fakeWords[i]);
+                    }
+                    if (wrongOptions.length === 3) break;
+                }
+
+                // Объединяем правильный ответ и 3 неправильных, затем перемешиваем
+                let options = [correctAnswer, ...wrongOptions];
                 options.sort(() => Math.random() - 0.5);
 
                 options.forEach((opt, index) => {
-                    createOptionButton(opt, ['A', 'B', 'C', 'D'][index], q.answer);
+                    createOptionButton(opt, ['A', 'B', 'C', 'D'][index], correctAnswer);
                 });
             }
         }
