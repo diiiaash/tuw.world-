@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +22,7 @@
         </ul>
         <div class="sidebar-bottom">
             <a href="#" class="lang-btn"><i class="fa-solid fa-globe"></i> Тыва дыл</a>
-            <div class="sidebar-footer">TUV.WORLD © Dictionary</div>
+            <div class="sidebar-footer">TUV.WORLD © Словарь</div>
         </div>
     </aside>
 
@@ -45,94 +45,103 @@
         <div class="search-container">
             <div class="search-input-wrapper">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="searchInput" class="search-input" placeholder="Поиск тувинских слов..." autocomplete="off">
+                <input type="text" id="searchInput" class="search-input" placeholder="Поиск слов (на тувинском или русском)..." autocomplete="off">
             </div>
             <button class="search-btn" onclick="performSearch()">Найти</button>
         </div>
 
-        <!-- Карточка результата -->
-        <div id="resultCard" class="translation-card">
-            <div class="card-label">Перевод</div>
-            <div class="word-content">
-                <div class="word-tuvan" id="resTuvan"></div>
-                <button class="play-btn" id="playBtn" onclick="playAudio()"><i class="fa-solid fa-volume-high"></i></button>
-                <div style="flex:1"></div>
-                <div class="word-english" id="resEnglish"></div>
-            </div>
-            <div class="example-text" id="resExample"></div>
-        </div>
+        <!-- Контейнер для результатов поиска -->
+        <div id="resultsContainer" style="display: flex; flex-direction: column; gap: 1rem;"></div>
         
         <div id="searchStatus" style="text-align: center; margin-top: 1rem; color: var(--navy); font-weight: 600;"></div>
     </main>
 
     <script>
         let allWords = [];
-        let currentAudioPath = '';
 
-        // Загружаем JSON при старте
+        // Загрузка JSON при старте
         document.addEventListener('DOMContentLoaded', () => {
             fetch('data/words.json')
                 .then(response => response.json())
                 .then(data => {
-                    allWords = data;
+                    // Проверка: если JSON в формате SQLiteStudio (с массивом rows)
+                    if (data[0] && data[0].rows && data[0].columns) {
+                        const columns = data[0].columns.map(c => c.name);
+                        const rows = data[0].rows;
+                        allWords = rows.map(row => {
+                            let obj = {};
+                            columns.forEach((colName, index) => obj[colName] = row[index]);
+                            return obj;
+                        });
+                    } else {
+                        // Если обычный массив объектов
+                        allWords = data;
+                    }
                     console.log("Загружено слов:", allWords.length);
                 })
                 .catch(err => console.error("Ошибка загрузки JSON:", err));
         });
 
-        // Функция поиска
-       function performSearch() {
+        function performSearch() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            const resultCard = document.getElementById('resultCard');
+            const container = document.getElementById('resultsContainer');
             const status = document.getElementById('searchStatus');
 
+            container.innerHTML = ''; // Очищаем прошлые результаты
+
             if (!query) {
-                resultCard.style.display = 'none';
                 status.innerText = '';
                 return;
             }
 
-            // Ищем совпадение либо в тувинском слове, либо в переводе
-            const foundWord = allWords.find(w => {
-                const tuvanWord = w.word.toLowerCase();
-                const translation = w.definition.toLowerCase();
-                
-                // Проверяем, начинается ли запрос с этих слов или содержится в них
+            // Ищем ВСЕ совпадения (и по тувинскому слову, и по переводу)
+            const foundWords = allWords.filter(w => {
+                const tuvanWord = w.word ? w.word.toLowerCase() : '';
+                const translation = w.definition ? w.definition.toLowerCase() : '';
                 return tuvanWord.includes(query) || translation.includes(query);
             });
 
-            if (foundWord) {
-                document.getElementById('resTuvan').innerText = foundWord.word;
-                document.getElementById('resEnglish').innerText = foundWord.definition;
-                
-                let ex = foundWord.explanation || 'Пример отсутствует';
-                document.getElementById('resExample').innerHTML = `<b>Пример:</b> ${ex}`;
-                
-                currentAudioPath = foundWord.audio_file;
-                
-                const playBtn = document.getElementById('playBtn');
-                if (currentAudioPath && currentAudioPath !== 'NULL') {
-                    playBtn.style.display = 'flex';
-                } else {
-                    playBtn.style.display = 'none';
-                }
-
-                resultCard.style.display = 'block';
+            if (foundWords.length > 0) {
                 status.innerText = '';
+                
+                // Проходимся по каждому найденному слову и создаем карточку
+                foundWords.forEach(wordData => {
+                    const card = document.createElement('div');
+                    card.className = 'translation-card';
+                    card.style.display = 'block';
+                    card.style.marginBottom = '1rem';
+
+                    // Если аудио нет или оно NULL - скрываем кнопку
+                    const hasAudio = wordData.audio_file && wordData.audio_file !== 'NULL';
+                    const audioBtnHtml = hasAudio 
+                        ? `<button class="play-btn" onclick="playAudio('${wordData.audio_file}')"><i class="fa-solid fa-volume-high"></i></button>` 
+                        : '';
+
+                    card.innerHTML = `
+                        <div class="card-label">Перевод</div>
+                        <div class="word-content">
+                            <div class="word-tuvan">${wordData.word || ''}</div>
+                            ${audioBtnHtml}
+                            <div style="flex:1"></div>
+                            <div class="word-english">${wordData.definition || ''}</div>
+                        </div>
+                        <div class="example-text">
+                            <b>Пример:</b> ${wordData.explanation || 'Пример отсутствует'}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
             } else {
-                resultCard.style.display = 'none';
                 status.innerText = "Слово не найдено в словаре.";
             }
         }
 
-        // Воспроизведение
-        function playAudio() {
-            if (currentAudioPath && currentAudioPath !== 'NULL') {
-                const audio = new Audio(currentAudioPath);
-                audio.play().catch(e => {
-                    console.error("Ошибка аудио:", e);
-                    alert("Не удалось воспроизвести аудиофайл.");
-                });
+        // Воспроизведение аудио
+        function playAudio(audioPath) {
+            if (audioPath && audioPath !== 'NULL') {
+                const audio = new Audio(audioPath);
+                audio.play().catch(e => console.error("Ошибка аудио:", e));
             }
         }
 
