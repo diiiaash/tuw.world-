@@ -81,7 +81,7 @@
         });
 
         // Функция поиска
-        function performSearch() {
+       function performSearch() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const resultCard = document.getElementById('resultCard');
             const status = document.getElementById('searchStatus');
@@ -92,8 +92,14 @@
                 return;
             }
 
-            // Ищем первое совпадение
-            const foundWord = allWords.find(w => w.word.toLowerCase() === query || w.word.toLowerCase().includes(query));
+            // Ищем совпадение либо в тувинском слове, либо в переводе
+            const foundWord = allWords.find(w => {
+                const tuvanWord = w.word.toLowerCase();
+                const translation = w.definition.toLowerCase();
+                
+                // Проверяем, начинается ли запрос с этих слов или содержится в них
+                return tuvanWord.includes(query) || translation.includes(query);
+            });
 
             if (foundWord) {
                 document.getElementById('resTuvan').innerText = foundWord.word;
@@ -104,7 +110,6 @@
                 
                 currentAudioPath = foundWord.audio_file;
                 
-                // Показываем или скрываем кнопку аудио
                 const playBtn = document.getElementById('playBtn');
                 if (currentAudioPath && currentAudioPath !== 'NULL') {
                     playBtn.style.display = 'flex';
