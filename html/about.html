@@ -30,26 +30,29 @@
             <div>Словарь / <span>О нас</span></div>
         </div>
 
+        <!-- Заголовок страницы -->
         <div class="hero-text" style="margin-bottom: 2rem;">
             <h1>О проекте TUV.WORLD</h1>
-            <p>Общий визуальный язык для изучения тувинского. Узнайте о проекте и людях, стоящих за ним.</p>
+            <p>Узнайте о проекте и людях, стоящих за ним.</p>
         </div>
 
         <div class="about-grid">
+            <!-- Левая колонка: Миссия и Что предлагаем -->
             <div class="about-card">
                 <h3>Наша миссия</h3>
-                <p>Добро пожаловать в <b>TUV.WORLD</b> — интерактивный мультимедийный словарь тувинского языка. Наша цель — сделать изучение родного языка доступным, увлекательным и современным.</p>
-                <p>Здесь вы можете искать слова, слушать их правильное произношение от носителей, проверять свои знания в викторинах и знакомиться с культурой Тувы через мультимедиа.</p>
+                <p>Добро пожаловать в <b>TUV.WORLD</b> - интерактивный мультимедийный словарь тувинского языка. Наша цель - сделать изучение родного языка доступным, увлекательным и современным.</p>
+                <p>Здесь вы можете искать слова, слушать их правильное произношение, проверять свои знания в викторинах и знакомиться с культурой Тувы через мультимедиа.</p>
                 
                 <h3 style="margin-top: 2rem;">Что мы предлагаем</h3>
                 <ul style="color: rgba(11, 25, 87, 0.8); line-height: 1.8; margin-left: 1.2rem;">
-                    <li>Умный поиск слов (включая поиск по смыслу с помощью ИИ)</li>
-                    <li>Аудиосопровождение и примеры употребления</li>
-                    <li>Интерактивные викторины для закрепления материала</li>
-                    <li>Визуальный алфавит и медиатека</li>
+                    <li><b>Умный поиск</b> (включая поиск по смыслу с помощью ИИ)</li>
+                    <li><b>Аудиосопровождение</b> и примеры употребления слов</li>
+                    <li><b>Интерактивные викторины</b> для закрепления материала</li>
+                    <li><b>Алфавит</b> (в дальнейшем будет преобразован в более интересный раздел)</li>
                 </ul>
             </div>
 
+            <!-- Правая колонка: Команда и Контакты -->
             <div style="display: flex; flex-direction: column; gap: 2rem;">
                 <div class="about-card">
                     <h3>Команда</h3>
@@ -57,17 +60,24 @@
                     
                     <div class="team-list">
                         <div class="team-member">
-                            <div class="team-avatar">T</div>
+                            <div class="team-avatar">A</div>
                             <div class="team-info">
-                                <h4>Команда разработки</h4>
-                                <p>Frontend, Backend & AI Integration</p>
+                                <h4>Салчак Дан-Хаяа Адыгжыевна, студентка ТувГУ</h4>
+                                <p>Автор и главный разработчик (Frontend, Backend, AI Integration)</p>
                             </div>
                         </div>
                         <div class="team-member">
                             <div class="team-avatar">L</div>
                             <div class="team-info">
-                                <h4>Лингвисты и эксперты</h4>
-                                <p>Перевод, аудио и культурный контент</p>
+                                <h4>Дамбыра Ирина Даш-ооловна, к.ф.н., доцент кафедры русского языка и литературы и Соян Айланмаа Мылдыргыновна, к.ф.н., доцент кафедры тувинской филологии и общего языкознания</h4>
+                                <p>Лингвисты и эксперты (проверка переводов и контента)</p>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="team-avatar">R</div>
+                            <div class="team-info">
+                                <h4>Байыр Долаан Борисович, преподаватель кафедры информатики</h4>
+                                <p>Руководитель проекта и разработчик</p>
                             </div>
                         </div>
                     </div>
@@ -76,11 +86,24 @@
                 <div class="about-card" style="background: var(--pale-blue); border: none;">
                     <h3>Связаться с нами</h3>
                     <p>Если у вас есть вопросы, предложения или вы хотите помочь с наполнением словаря — напишите нам!</p>
-                    <a href="mailto:tuv.world@mail.ru" class="contact-btn">
-                        <i class="fa-solid fa-envelope"></i> Написать нам
-                    </a>
+                    <p style="margin-top: 1rem; font-size: 1.1rem; font-weight: 600;">
+                        <i class="fa-solid fa-envelope" style="margin-right: 8px;"></i>
+                        <a href="mailto:salcakdanhaaa@gmail.com" style="color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--navy);">salcakdanhaaa@gmail.com</a>
+                    </p>
                 </div>
             </div>
+        </div>
+
+        <!-- Блок для фотографий (галерея) -->
+        <h3 style="margin-top: 3rem; color: var(--navy);">Галерея</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <!-- Замени пути на свои картинки из папки media -->
+            <img src="../media/мы1.jpg" alt="Фото 1" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
+            <img src="../media/мы2.jpg" alt="Фото 2" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
+            <img src="../media/мы3.jpg" alt="Фото 3" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
+            <img src="../media/мы4.jpg" alt="Фото 4" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
+            <img src="../media/мы5.jpg" alt="Фото 5" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
+            <img src="../media/мы6.jpg" alt="Фото 6" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--pale-blue);">
         </div>
     </main>
 
